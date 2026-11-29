@@ -9,9 +9,15 @@ export interface Project {
   title: string
   /** One or two sentences shown on cards. */
   summary: string
-  problem: string
-  solution: string
+  /** Longer introduction shown first on the case study page. */
+  overview?: string
+  problem?: string
+  solution?: string
+  /** User-facing features, listed on the case study page. */
+  features?: string[]
   impact: string[]
+  /** Technical challenges and what was learned, shown as titled cards. */
+  highlights?: ProjectHighlight[]
   role: string
   stack: string[]
   category: ProjectCategory
@@ -29,4 +35,9 @@ export interface Project {
 export interface ProjectLink {
   label: string
   href: string
+}
+
+export interface ProjectHighlight {
+  title: string
+  text: string
 }

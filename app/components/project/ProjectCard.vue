@@ -21,7 +21,7 @@ const hasLinks = computed(() => Boolean(props.project.liveUrl || props.project.r
       <div class="h-full w-full transition-transform duration-500 group-hover:scale-[1.04]">
         <img
           v-if="cover"
-          :src="cover.src"
+          :src="cover.poster ?? cover.src"
           :alt="cover.alt"
           loading="lazy"
           decoding="async"

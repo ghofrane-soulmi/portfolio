@@ -2,7 +2,7 @@ import type { Period, Project } from '../shared/types'
 import { placeholder } from '../shared/utils/placeholder'
 
 /*
- * Bookly (first two entries) and Pushpilot are personal projects with public
+ * Minefall, Bookly (two entries) and Pushpilot are personal projects with public
  * code. Everything after them is client work, written as case studies:
  * - No client names in titles.
  * - No real screenshots: `images` stays empty and an abstract cover is generated.
@@ -29,6 +29,89 @@ const BOOKLY_API_REPO = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'minefall',
+    slug: 'minefall',
+    title: 'Minefall',
+    summary:
+      'Real-time 2-player strategy game: drop tokens, line up four, and beware of your opponent’s hidden mines.',
+    overview:
+      'Minefall is a real-time 2-player strategy game: drop tokens, line up four, and beware of your opponent’s hidden mines. It is written in TypeScript (strict) end to end, with a NestJS + Socket.IO game server deployed on Render and a Vue 3 web client deployed on Vercel.',
+    features: [
+      'Guest play with a nickname',
+      'Private rooms with a share link and QR code',
+      'Quick match: a “Play now” matchmaking queue',
+      'Play solo against a bot (easy or normal)',
+      'Spectator mode',
+      'Live chat with emoji reactions',
+      'Reconnection after a refresh (60 s grace period)',
+      'Rematch',
+      'Accounts and personal stats',
+      'Animations',
+      'Keyboard play and screen-reader support',
+    ],
+    impact: ['~310 automated tests + 6 Playwright browser tests, all run in CI on every push'],
+    highlights: [
+      {
+        title: 'Server-authoritative design',
+        text: 'Clients only send intentions; the server validates every move and is the single source of truth.',
+      },
+      {
+        title: 'Hidden information',
+        text: 'Each player’s mines never reach the opponent’s browser: every message is built per player by a toPlayerView() function, proven by tests that scan 300 random games and the real network traffic.',
+      },
+      {
+        title: 'Shared game engine',
+        text: 'A pure, framework-free game engine shared by the server and the client, in a monorepo with pnpm workspaces.',
+      },
+      {
+        title: 'Real-time robustness',
+        text: 'Server-side timers, turn ids against double clicks, and reconnection that restores the exact game state.',
+      },
+      {
+        title: 'Quality',
+        text: '~310 automated tests + 6 Playwright browser tests (two browsers playing a full game), all run in CI on every push.',
+      },
+    ],
+    role: 'Solo full-stack developer',
+    stack: [
+      'TypeScript',
+      'NestJS',
+      'Socket.IO',
+      'Vue.js 3',
+      'Pinia',
+      'Tailwind CSS',
+      'Vite',
+      'PostgreSQL',
+      'Prisma',
+      'Vitest',
+      'Playwright',
+      'Docker',
+      'GitHub Actions',
+      'Vercel',
+      'Render',
+    ],
+    category: 'web-application',
+    company: 'Personal project',
+    // PLACEHOLDER until the year is confirmed.
+    period: {
+      start: placeholder('year for Minefall'),
+      end: placeholder('year for Minefall'),
+    },
+    images: [
+      {
+        // 7 MB animated GIF: cards show the light poster, the case study lazy-loads the GIF.
+        src: '/projects/minefall/minefall-demo.gif',
+        poster: '/projects/minefall/minefall-poster.jpg',
+        width: 760,
+        height: 487,
+        alt: 'Animated demo of a Minefall match in two browser windows side by side: Alice and Bob take turns dropping tokens on the same board in real time, each sees only their own hidden mines, and the match ends with “You win!” on one screen and “You lose” on the other.',
+      },
+    ],
+    liveUrl: 'https://mine-fall.vercel.app/',
+    repoUrl: 'https://github.com/ghofrane-soulmi/MineFall',
+    featured: true,
+  },
   {
     id: 'bookly-booking-website',
     slug: 'bookly-booking-website',

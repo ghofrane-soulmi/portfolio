@@ -10,4 +10,9 @@ export interface Period {
 export interface ImageAsset {
   src: string
   alt: string
+  /** Lightweight still shown on cards instead of `src` (e.g. for a heavy animated GIF). */
+  poster?: string
+  /** Intrinsic size, so a lazy-loaded image reserves its space and the layout does not shift. */
+  width?: number
+  height?: number
 }

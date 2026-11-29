@@ -18,7 +18,24 @@ const nextProject = computed(() => {
 
 const isDev = import.meta.dev
 /** Show a block when it has real content, or in dev so placeholders stay visible. */
-const show = (value: string) => isDev || !isPlaceholder(value)
+const show = (value: string | undefined): value is string =>
+  Boolean(value) && (isDev || !isPlaceholder(value))
+
+const hero = computed(() => project.value?.images[0])
+const hasLinks = computed(() =>
+  Boolean(project.value?.liveUrl || project.value?.repoUrl || project.value?.extraLinks?.length),
+)
+
+const { t } = useI18n()
+/** Repository + extra links, for the Links section. */
+const repoLinks = computed(() => [
+  ...(project.value?.repoUrl
+    ? [{ label: t('caseStudy.repository'), href: project.value.repoUrl }]
+    : []),
+  ...(project.value?.extraLinks ?? []),
+])
+/** "https://github.com/a/b" -> "github.com/a/b" */
+const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 const period = computed(() => (project.value ? formatPeriod(project.value.period) : undefined))
 
@@ -85,10 +102,7 @@ usePageSeo({
           </div>
         </dl>
 
-        <div
-          v-if="project.liveUrl || project.repoUrl || project.extraLinks?.length"
-          class="mt-6 flex flex-wrap gap-3"
-        >
+        <div v-if="hasLinks" class="mt-6 flex flex-wrap gap-3">
           <AppButton v-if="project.liveUrl" :href="project.liveUrl" external icon="external">
             {{ $t('caseStudy.liveSite') }}
           </AppButton>
@@ -125,11 +139,17 @@ usePageSeo({
         <figure
           class="overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_30px_60px_-30px_rgb(190_24_93/0.35)]"
         >
+          <!-- Heavy media (it has a poster for cards) is lazy-loaded; screenshots load first. -->
           <img
-            :src="project.images[0]!.src"
-            :alt="project.images[0]!.alt"
-            class="w-full"
-            fetchpriority="high"
+            v-if="hero"
+            :src="hero.src"
+            :alt="hero.alt"
+            :width="hero.width"
+            :height="hero.height"
+            :loading="hero.poster ? 'lazy' : undefined"
+            :fetchpriority="hero.poster ? undefined : 'high'"
+            decoding="async"
+            class="h-auto w-full"
           />
         </figure>
         <div v-if="project.images.length > 1" class="mt-6 grid gap-6 sm:grid-cols-2">
@@ -164,6 +184,11 @@ usePageSeo({
         class="mx-auto grid max-w-6xl gap-14 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_18rem] lg:gap-20 lg:px-8"
       >
         <div class="space-y-14">
+          <section v-if="show(project.overview)" v-reveal aria-labelledby="cs-overview">
+            <h2 id="cs-overview" class="case-heading">{{ $t('caseStudy.overview') }}</h2>
+            <p class="case-body"><PlaceholderText :value="project.overview" /></p>
+          </section>
+
           <section v-if="show(project.problem)" v-reveal aria-labelledby="cs-problem">
             <h2 id="cs-problem" class="case-heading">{{ $t('caseStudy.problem') }}</h2>
             <p class="case-body"><PlaceholderText :value="project.problem" /></p>
@@ -179,6 +204,20 @@ usePageSeo({
             <p class="case-body">{{ project.role }}</p>
           </section>
 
+          <section v-if="project.features?.length" v-reveal aria-labelledby="cs-features">
+            <h2 id="cs-features" class="case-heading">{{ $t('caseStudy.features') }}</h2>
+            <ul class="mt-6 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+              <li
+                v-for="feature in project.features"
+                :key="feature"
+                class="relative pl-6 text-lg leading-relaxed"
+              >
+                <span aria-hidden="true" class="absolute top-0 left-0 text-accent">✦</span>
+                {{ feature }}
+              </li>
+            </ul>
+          </section>
+
           <section v-if="project.impact.length" v-reveal aria-labelledby="cs-impact">
             <h2 id="cs-impact" class="case-heading">{{ $t('caseStudy.impact') }}</h2>
             <ul class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -189,6 +228,57 @@ usePageSeo({
               >
                 <span aria-hidden="true" class="mb-2 block text-accent">↗</span>
                 {{ item }}
+              </li>
+            </ul>
+          </section>
+
+          <section v-if="project.highlights?.length" v-reveal aria-labelledby="cs-highlights">
+            <h2 id="cs-highlights" class="case-heading">{{ $t('caseStudy.highlights') }}</h2>
+            <ol class="mt-6 space-y-4">
+              <li
+                v-for="(item, index) in project.highlights"
+                :key="item.title"
+                class="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+              >
+                <h3 class="flex items-baseline gap-3 text-lg font-semibold tracking-tight">
+                  <span class="font-mono text-sm text-accent" aria-hidden="true">
+                    {{ String(index + 1).padStart(2, '0') }}
+                  </span>
+                  {{ item.title }}
+                </h3>
+                <p class="mt-2 leading-relaxed text-muted">{{ item.text }}</p>
+              </li>
+            </ol>
+          </section>
+
+          <section v-if="hasLinks" v-reveal aria-labelledby="cs-links">
+            <h2 id="cs-links" class="case-heading">{{ $t('caseStudy.links') }}</h2>
+            <ul class="mt-5 space-y-3 text-lg">
+              <li v-if="project.liveUrl">
+                <a
+                  :href="project.liveUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline"
+                >
+                  <AppIcon name="external" :size="18" />
+                  {{ $t('caseStudy.liveSite') }}
+                  <span class="font-mono text-sm text-muted">{{
+                    displayUrl(project.liveUrl)
+                  }}</span>
+                </a>
+              </li>
+              <li v-for="link in repoLinks" :key="link.href">
+                <a
+                  :href="link.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline"
+                >
+                  <AppIcon name="github" :size="18" />
+                  {{ link.label }}
+                  <span class="font-mono text-sm text-muted">{{ displayUrl(link.href) }}</span>
+                </a>
               </li>
             </ul>
           </section>
