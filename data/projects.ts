@@ -2,7 +2,7 @@ import type { Period, Project } from '../shared/types'
 import { placeholder } from '../shared/utils/placeholder'
 
 /*
- * Minefall, Bookly (two entries) and Pushpilot are personal projects with public
+ * Minefall, Atelier Dorée, Bookly (two entries) and Pushpilot are personal projects with public
  * code. Everything after them is client work, written as case studies:
  * - No client names in titles.
  * - No real screenshots: `images` stays empty and an abstract cover is generated.
@@ -110,6 +110,98 @@ export const projects: Project[] = [
     ],
     liveUrl: 'https://mine-fall.vercel.app/',
     repoUrl: 'https://github.com/ghofrane-soulmi/MineFall',
+    featured: true,
+  },
+  {
+    id: 'atelier-doree',
+    slug: 'atelier-doree',
+    title: 'Atelier Dorée',
+    summary:
+      'Full-stack website and back office for an artisan bakery-pâtisserie in Lyon: a live oven in real time, click & collect and custom cake requests.',
+    overview:
+      'Atelier Dorée is a fictional artisan bakery-pâtisserie in Lyon, built as a portfolio project. The public site is in French: visitors follow the live oven, order for click & collect and request custom cakes. The team runs baking and orders from a Filament back office.',
+    features: [
+      'Live oven: what is baking, coming out of the oven and left in the shop window, in real time (WebSockets, with a polling fallback)',
+      'Click & collect with a cart and 30-minute pickup slots with capacity',
+      'Same-day orders capped by live stock; pre-orders up to 7 days ahead',
+      'Signed confirmation links and a confirmation e-mail sent through a queue',
+      'Custom cake requests with photo upload (private storage, temporary signed URLs)',
+      'Cake request rules: date at least 3 days ahead, 4 to 60 servings',
+      'Anti-spam: honeypot and rate limiting',
+      'Back office (Filament) with roles: admin, baker, staff',
+      '“Oven mode” for bakers',
+      'Orders grouped by pickup slot, with a status workflow',
+      'Live notifications for new orders',
+      'JSON API with Sanctum and a consistent response envelope',
+    ],
+    impact: ['108 Pest tests, run on SQLite and PostgreSQL'],
+    highlights: [
+      {
+        title: 'Real-time stock without overselling',
+        text: 'Same-day orders are capped by live stock. Each order locks the stock rows in the database while it checks and reserves them, so two orders at the same moment cannot sell the same item. The new stock is broadcast with Reverb only after the transaction commits, so screens never show a change that was rolled back.',
+      },
+      {
+        title: 'A live section that never looks empty on a free host',
+        text: 'On the hosted demo, the oven runs by itself every 5 minutes, so there is always something baking when a visitor arrives. If the WebSocket connection drops, the page falls back to polling.',
+      },
+      {
+        title: 'Several processes on one free container',
+        text: 'One Docker image (FrankenPHP) runs four roles: the web server, the queue worker, the WebSocket server and the scheduler. It is deployed on Render, with PostgreSQL on Aiven.',
+      },
+      {
+        title: 'Modular monolith',
+        text: 'Seven modules with nwidart/laravel-modules: Catalog, Oven, Order, Customer, CakeRequest, Content and User. Logic lives in Services, with Form Requests, a Policy per model, Enums for statuses and Hashids for public ids.',
+      },
+    ],
+    role: 'Solo: design to deployment',
+    stack: [
+      'Laravel 13',
+      'Livewire 4',
+      'Filament 5',
+      'Laravel Reverb',
+      'Laravel Echo',
+      'Tailwind CSS 4',
+      'GSAP',
+      'Lenis',
+      'Sanctum',
+      'Pest',
+      'PostgreSQL',
+      'Docker',
+      'FrankenPHP',
+      'Render',
+      'Aiven',
+    ],
+    category: 'web-application',
+    company: 'Personal project',
+    // PLACEHOLDER until the year is confirmed.
+    period: {
+      start: placeholder('year for Atelier Dorée'),
+      end: placeholder('year for Atelier Dorée'),
+    },
+    /*
+     * PLACEHOLDER: screenshots to add in /public/projects/atelier-doree/, then move
+     * them into `images` (the first one becomes the cover on cards):
+     *   home-hero.png          Home page hero
+     *   live-oven.png          Live oven section
+     *   menu.png               Menu
+     *   checkout.png           Click & collect checkout
+     *   backoffice-orders.png  Back office: orders grouped by pickup slot
+     *   oven-mode.png          Back office: oven mode
+     * Until then, an abstract cover is generated.
+     */
+    images: [],
+    liveUrl: 'https://atelier-doree.onrender.com',
+    // Never put the back-office password here: it is shared privately.
+    liveNote:
+      'Back-office demo account: admin@atelier-doree.test (password on request). Free hosting: the first visit after a quiet period can take about a minute to load.',
+    repoUrl: 'https://github.com/ghofrane-soulmi/bakery',
+    extraLinks: [
+      {
+        label: 'Back-office demo',
+        href: 'https://atelier-doree.onrender.com/admin',
+        kind: 'demo',
+      },
+    ],
     featured: true,
   },
   {

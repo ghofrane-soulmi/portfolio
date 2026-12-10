@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ProjectLink } from '#shared/types'
+
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 
@@ -28,12 +30,13 @@ const hasLinks = computed(() =>
 
 const { t } = useI18n()
 /** Repository + extra links, for the Links section. */
-const repoLinks = computed(() => [
+const repoLinks = computed<ProjectLink[]>(() => [
   ...(project.value?.repoUrl
     ? [{ label: t('caseStudy.repository'), href: project.value.repoUrl }]
     : []),
   ...(project.value?.extraLinks ?? []),
 ])
+const linkIcon = (link: ProjectLink) => (link.kind === 'demo' ? 'external' : 'github')
 /** "https://github.com/a/b" -> "github.com/a/b" */
 const displayUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
@@ -122,12 +125,15 @@ usePageSeo({
             :href="link.href"
             external
             variant="ghost"
-            icon="github"
+            :icon="linkIcon(link)"
             icon-position="left"
           >
             {{ link.label }}
           </AppButton>
         </div>
+        <p v-if="project.liveUrl && project.liveNote" class="mt-3 text-xs text-muted">
+          {{ project.liveNote }}
+        </p>
       </header>
 
       <!-- Real screenshots when the project has them, otherwise an abstract cover. -->
@@ -275,7 +281,7 @@ usePageSeo({
                   rel="noopener noreferrer"
                   class="inline-flex items-center gap-2 font-medium text-accent underline-offset-4 hover:underline"
                 >
-                  <AppIcon name="github" :size="18" />
+                  <AppIcon :name="linkIcon(link)" :size="18" />
                   {{ link.label }}
                   <span class="font-mono text-sm text-muted">{{ displayUrl(link.href) }}</span>
                 </a>

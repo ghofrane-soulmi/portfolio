@@ -26,6 +26,8 @@ export interface Project {
   /** Optional real visuals. When empty, an abstract cover is generated. */
   images: ImageAsset[]
   liveUrl?: string
+  /** Small note shown next to the live demo link (e.g. a free host that needs to wake up). */
+  liveNote?: string
   repoUrl?: string
   /** More links shown on the case study page (e.g. a related repository). */
   extraLinks?: ProjectLink[]
@@ -35,6 +37,8 @@ export interface Project {
 export interface ProjectLink {
   label: string
   href: string
+  /** 'demo' links get an external-link icon, 'code' (default) a GitHub icon. */
+  kind?: 'demo' | 'code'
 }
 
 export interface ProjectHighlight {
