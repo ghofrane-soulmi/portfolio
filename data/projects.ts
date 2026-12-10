@@ -179,17 +179,37 @@ export const projects: Project[] = [
       end: placeholder('year for Atelier Dorée'),
     },
     /*
-     * PLACEHOLDER: screenshots to add in /public/projects/atelier-doree/, then move
-     * them into `images` (the first one becomes the cover on cards):
-     *   home-hero.png          Home page hero
-     *   live-oven.png          Live oven section
-     *   menu.png               Menu
-     *   checkout.png           Click & collect checkout
-     *   backoffice-orders.png  Back office: orders grouped by pickup slot
-     *   oven-mode.png          Back office: oven mode
-     * Until then, an abstract cover is generated.
+     * Screenshots of the live demo (1440x900). The first one is the cover on cards.
+     * PLACEHOLDER, still to add (need a back-office login):
+     *   backoffice-orders.jpg  Back office: orders grouped by pickup slot
+     *   oven-mode.jpg          Back office: oven mode
      */
-    images: [],
+    images: [
+      {
+        src: '/projects/atelier-doree/live-oven.jpg',
+        alt: 'Live oven section of the Atelier Dorée site, “Ce qui cuit en ce moment”: a mille-feuille and a wholemeal loaf marked “En cuisson”, each with a progress bar and the time left before it is ready',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/projects/atelier-doree/home-hero.jpg',
+        alt: 'Atelier Dorée home page hero on a warm brown background: “Le pain se regarde cuire.”, with buttons to watch the oven live and discover the menu',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/projects/atelier-doree/menu.jpg',
+        alt: 'Menu page “Ce qui sort de nos fours”, with category filters and bread cards showing live availability such as “91 disponibles” or “Épuisé”',
+        width: 1440,
+        height: 900,
+      },
+      {
+        src: '/projects/atelier-doree/checkout.jpg',
+        alt: 'Click & collect checkout “Réserver un créneau”: day tabs, a grid of 30-minute pickup slots and the order summary with the total',
+        width: 1440,
+        height: 900,
+      },
+    ],
     liveUrl: 'https://atelier-doree.onrender.com',
     // Never put the back-office password here: it is shared privately.
     liveNote:
