@@ -45,6 +45,8 @@
   --c-accent-soft: #fce7f3;
   --c-on-accent: #ffffff;
   --c-accent-2: #a78bfa; /* lavender, decorative */
+  /* Page background, not overridden by local palettes (e.g. the always-dark hero). */
+  --page-bg: #fff7fa;
 }
 
 /* Dark: plum background, pink accent. */
@@ -60,6 +62,7 @@
   --c-accent-soft: #3d1730;
   --c-on-accent: #2a0a1c;
   --c-accent-2: #c4b5fd;
+  --page-bg: #1a1020;
 }
 
 @theme inline {
