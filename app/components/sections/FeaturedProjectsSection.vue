@@ -9,7 +9,7 @@ const { featured } = await useProjects()
     :title="$t('projects.featuredTitle')"
   >
     <ul class="grid gap-8 md:grid-cols-2">
-      <li v-for="(project, index) in featured" :key="project.id" v-reveal="index * 100">
+      <li v-for="(project, index) in featured" :key="project.id" v-reveal.depth="index * 100">
         <ProjectCard :project="project" />
       </li>
     </ul>

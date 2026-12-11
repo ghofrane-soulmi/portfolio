@@ -9,7 +9,7 @@ const { formatPeriod } = usePeriodFormat()
       <li
         v-for="(item, index) in items"
         :key="item.id"
-        v-reveal="index * 80"
+        v-reveal.depth="index * 80"
         class="flex flex-col rounded-2xl border border-border bg-surface p-6 sm:p-8"
       >
         <p class="font-mono text-sm text-accent">{{ formatPeriod(item.period) }}</p>

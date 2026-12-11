@@ -18,6 +18,7 @@ const hasLinks = computed(() => Boolean(props.project.liveUrl || props.project.r
 
 <template>
   <article
+    v-tilt
     class="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_1px_2px_rgb(190_24_93/0.04)] transition-[border-color,transform,box-shadow] duration-300 focus-within:border-accent hover:-translate-y-1.5 hover:border-accent/50 hover:shadow-[0_24px_48px_-24px_rgb(190_24_93/0.35)]"
   >
     <div class="relative aspect-[16/10] overflow-hidden border-b border-border">

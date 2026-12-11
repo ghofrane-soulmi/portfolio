@@ -9,7 +9,7 @@ const { formatPeriod } = usePeriodFormat()
       <li
         v-for="(item, index) in items"
         :key="item.id"
-        v-reveal="index * 80"
+        v-reveal.depth="index * 80"
         class="relative pb-14 pl-8 last:pb-0 sm:pl-12"
       >
         <!-- Timeline marker -->

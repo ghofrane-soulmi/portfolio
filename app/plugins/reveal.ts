@@ -23,13 +23,16 @@ export default defineNuxtPlugin((nuxtApp) => {
     return observer
   }
 
-  const reveal: Directive<HTMLElement, number | undefined> = {
+  // v-reveal.depth: the element also rises with a slight 3D tilt (see `.reveal-depth`).
+  const reveal: Directive<HTMLElement, number | undefined, 'depth'> = {
     mounted(el, binding) {
       if (!('IntersectionObserver' in window)) return
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       // Elements already on screen at load stay visible (no flash).
       const rect = el.getBoundingClientRect()
       if (rect.top < window.innerHeight && rect.bottom > 0) return
       if (binding.value) el.style.transitionDelay = `${binding.value}ms`
+      if (binding.modifiers.depth) el.classList.add('reveal-depth')
       el.classList.add('reveal')
       getObserver().observe(el)
     },
@@ -46,6 +49,6 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 declare module 'vue' {
   interface GlobalDirectives {
-    vReveal: Directive<HTMLElement, number | undefined>
+    vReveal: Directive<HTMLElement, number | undefined, 'depth'>
   }
 }

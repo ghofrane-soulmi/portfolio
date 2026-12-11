@@ -8,7 +8,7 @@ const { data: groups } = await useSkills()
       <article
         v-for="(group, index) in groups"
         :key="group.id"
-        v-reveal="index * 80"
+        v-reveal.depth="index * 80"
         class="group rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-accent/60 sm:p-8"
       >
         <h3 class="flex items-center gap-3 text-lg font-semibold">
