@@ -56,7 +56,7 @@ onBeforeUnmount(() => {
       <NuxtLink
         to="/"
         class="group inline-flex items-center gap-2.5"
-        :aria-label="`${profile?.name}, ${$t('nav.home')}`"
+        :aria-label="`ghofrane.dev, ${$t('nav.home')}`"
       >
         <span
           aria-hidden="true"

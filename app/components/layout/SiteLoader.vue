@@ -6,7 +6,8 @@
  * app is mounted. The page itself is fully rendered underneath, so content,
  * SEO and no-JS visitors are unaffected.
  */
-const MIN_VISIBLE_MS = 700
+// 0: close as soon as the app is ready. A longer minimum delays the largest paint (LCP).
+const MIN_VISIBLE_MS = 0
 
 onMounted(() => {
   const html = document.documentElement

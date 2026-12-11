@@ -26,17 +26,16 @@ const socials = computed(() => {
     <!-- Decorative background: soft grid, rose / lavender / peach glows and floating shapes -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
       <div class="hero-grid absolute inset-0" />
-      <div class="absolute -top-40 -left-32 size-[36rem] rounded-full bg-accent/15 blur-3xl" />
-      <div class="absolute top-0 -right-32 size-[32rem] rounded-full bg-accent-2/25 blur-3xl" />
-      <div
-        class="absolute -bottom-40 left-1/3 size-[28rem] rounded-full bg-[#fbcfe8]/40 blur-3xl dark:bg-accent/10"
-      />
+      <!-- Soft glows as radial gradients: same look as blurred circles, far cheaper to paint. -->
+      <div class="glow glow-rose absolute -top-64 -left-56 size-[52rem]" />
+      <div class="glow glow-lavender absolute -top-24 -right-56 size-[48rem]" />
+      <div class="glow glow-pink absolute -bottom-64 left-1/4 size-[44rem]" />
 
       <span
-        class="float-a absolute top-[18%] left-[8%] size-12 rotate-12 rounded-2xl border border-accent/20 bg-accent/10 backdrop-blur-sm"
+        class="float-a absolute top-[18%] left-[8%] size-12 rotate-12 rounded-2xl border border-accent/20 bg-accent/10"
       />
       <span
-        class="float-b absolute top-[14%] right-[10%] size-16 -rotate-6 rounded-3xl border border-accent-2/30 bg-accent-2/20 backdrop-blur-sm"
+        class="float-b absolute top-[14%] right-[10%] size-16 -rotate-6 rounded-3xl border border-accent-2/30 bg-accent-2/20"
       />
       <span
         class="float-c absolute top-[26%] right-[5%] size-24 rounded-full border-2 border-dashed border-accent/25"
@@ -58,7 +57,7 @@ const socials = computed(() => {
       class="mx-auto flex min-h-[min(calc(100dvh-4rem),54rem)] max-w-5xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6 lg:px-8"
     >
       <p
-        class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-sm font-medium shadow-sm backdrop-blur"
+        class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium shadow-sm"
       >
         <span class="inline-flex items-center gap-1.5 text-accent">
           <AppIcon name="map-pin" :size="15" />
@@ -105,7 +104,7 @@ const socials = computed(() => {
         <li
           v-for="tech in TECH"
           :key="tech"
-          class="rounded-full border border-border bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-text shadow-sm backdrop-blur"
+          class="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-text shadow-sm"
         >
           {{ tech }}
         </li>
@@ -146,6 +145,28 @@ const socials = computed(() => {
 </template>
 
 <style scoped>
+.glow {
+  border-radius: 9999px;
+}
+.glow-rose {
+  background: radial-gradient(closest-side, rgb(190 24 93 / 0.16), transparent);
+}
+.glow-lavender {
+  background: radial-gradient(closest-side, rgb(167 139 250 / 0.28), transparent);
+}
+.glow-pink {
+  background: radial-gradient(closest-side, rgb(251 207 232 / 0.5), transparent);
+}
+:global(.dark) .glow-rose {
+  background: radial-gradient(closest-side, rgb(244 114 182 / 0.14), transparent);
+}
+:global(.dark) .glow-lavender {
+  background: radial-gradient(closest-side, rgb(196 181 253 / 0.16), transparent);
+}
+:global(.dark) .glow-pink {
+  background: radial-gradient(closest-side, rgb(244 114 182 / 0.08), transparent);
+}
+
 .hero-grid {
   background-image:
     linear-gradient(to right, var(--c-border) 1px, transparent 1px),

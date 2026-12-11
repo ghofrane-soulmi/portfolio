@@ -46,7 +46,7 @@ const socials = computed(() => {
     >
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full bg-accent/10 blur-3xl"
+        class="pointer-events-none absolute -right-40 -bottom-40 size-[30rem] rounded-full bg-[radial-gradient(closest-side,rgb(190_24_93/0.1),transparent)]"
       />
 
       <p class="font-mono text-xs tracking-widest text-muted uppercase">
