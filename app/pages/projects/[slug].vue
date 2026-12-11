@@ -224,6 +224,22 @@ usePageSeo({
             </ul>
           </section>
 
+          <section v-if="project.stats?.length" v-reveal aria-labelledby="cs-results">
+            <h2 id="cs-results" class="case-heading">{{ $t('caseStudy.results') }}</h2>
+            <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+              <li
+                v-for="stat in project.stats"
+                :key="stat.label"
+                class="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+              >
+                <p class="text-gradient text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  {{ stat.value }}
+                </p>
+                <p class="mt-2 leading-relaxed text-muted">{{ stat.label }}</p>
+              </li>
+            </ul>
+          </section>
+
           <section v-if="project.impact.length" v-reveal aria-labelledby="cs-impact">
             <h2 id="cs-impact" class="case-heading">{{ $t('caseStudy.impact') }}</h2>
             <ul class="mt-6 grid gap-4 sm:grid-cols-2">
@@ -255,6 +271,20 @@ usePageSeo({
                 <p class="mt-2 leading-relaxed text-muted">{{ item.text }}</p>
               </li>
             </ol>
+          </section>
+
+          <section v-if="project.learnings?.length" v-reveal aria-labelledby="cs-learnings">
+            <h2 id="cs-learnings" class="case-heading">{{ $t('caseStudy.learnings') }}</h2>
+            <ul class="mt-6 space-y-3">
+              <li
+                v-for="item in project.learnings"
+                :key="item"
+                class="relative pl-6 text-lg leading-relaxed"
+              >
+                <span aria-hidden="true" class="absolute top-0 left-0 text-accent">✦</span>
+                {{ item }}
+              </li>
+            </ul>
           </section>
 
           <section v-if="hasLinks" v-reveal aria-labelledby="cs-links">

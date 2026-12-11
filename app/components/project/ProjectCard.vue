@@ -8,7 +8,10 @@ const props = withDefaults(defineProps<{ project: Project; headingLevel?: 'h2' |
 const MAX_TAGS = 4
 const visibleStack = computed(() => props.project.stack.slice(0, MAX_TAGS))
 const hiddenCount = computed(() => Math.max(0, props.project.stack.length - MAX_TAGS))
-const firstImpact = computed(() => props.project.impact[0])
+const firstImpact = computed(() => {
+  const stat = props.project.stats?.[0]
+  return props.project.impact[0] ?? (stat ? `${stat.value} ${stat.label}` : undefined)
+})
 const cover = computed(() => props.project.images[0])
 const hasLinks = computed(() => Boolean(props.project.liveUrl || props.project.repoUrl))
 </script>

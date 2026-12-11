@@ -311,39 +311,89 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    // In progress: only list what is built. Update as milestones land
-    // (pipeline, live logs, rollback, then add screenshots and a live demo).
     id: 'pushpilot',
     slug: 'pushpilot',
-    title: 'Pushpilot: Self-Hosted Laravel Deployments (in progress)',
+    title: 'Pushpilot',
     summary:
-      'Open-source dashboard that deploys Laravel apps to your own VPS over SSH, aiming for zero-downtime releases, live logs and one-click rollback. Server and project management are built; the deploy pipeline is next.',
+      'An open-source dashboard that deploys Laravel apps to your own server with zero downtime: push to GitHub and the new version goes live; one click brings the previous one back.',
+    overview:
+      'Zero-downtime deployments for Laravel, self-hosted. Pushpilot is at v1.0 and open source under the MIT license, built in 3 weeks across 7 planned milestones.',
     problem:
-      'Many Laravel developers host on a plain VPS and deploy by hand over SSH or with fragile scripts: downtime during releases, no rollback, no logs. The hosted alternatives cost a monthly fee per server. Pushpilot builds on the Git push-to-deploy pipeline I built and ran in production at Iberis → Travel To Do, which cut release turnaround to under 10 minutes, and turns it into a reusable open-source tool.',
-    solution:
-      'A self-hosted Laravel 12 + Vue 3 app. Built so far: a first-run owner setup, server management with ed25519 SSH keys generated per server, a connection test and a requirements check (Git, PHP, Composer, Node, PHP-FPM), and projects with per-project deploy keys, a write-only encrypted .env editor and one-click initialization of the release folders on the server. All SSH goes through one interface, so the code is tested with a fake client and against a real Ubuntu test server in Docker. Next: the release pipeline with an atomic symlink switch, live logs over WebSockets, GitHub webhooks and rollback.',
-    impact: [
-      '122 automated tests, including real SSH tests against a Docker test server in CI',
-      'SSH keys, deploy keys and .env stored encrypted and never sent back to the browser',
-      'Written specification with 50+ numbered requirements and a public roadmap',
+      'Many developers deploy by SSH-ing into their server and running commands by hand. While that runs, visitors see errors, there is no easy rollback, and no record of who deployed what. The alternatives are paid services at $15–40 a month per server.',
+    features: [
+      'Servers over SSH: a dedicated SSH key per server, a connection test, and a check of the required tools with the exact command to fix anything missing',
+      'Zero-downtime deployments: each release is built in its own folder, then the live version is switched atomically',
+      'Deploy on git push through a GitHub webhook signed with HMAC SHA-256, or with one button',
+      'Live deployment logs in the browser over WebSockets, with secrets masked',
+      'One-click rollback in under 5 seconds, plus automatic rollback when the health check fails',
+      'Notifications to Discord, Slack and email; a live dashboard; an activity log',
+      'One-command self-hosting with automatic HTTPS',
     ],
-    role: 'Solo: specification, architecture, back end, front end and CI',
+    stats: [
+      {
+        value: '0 / 600',
+        label: 'failed requests during live deployments, verified on every CI run',
+      },
+      { value: '< 5 s', label: 'rollback on a real server' },
+      { value: '400+', label: 'automated tests, 17 of them against a real Ubuntu server' },
+      {
+        value: '6',
+        label:
+          'CI jobs on every push: PHP 8.3 & 8.4, frontend, Docker images, real-server tests, a full install on a clean machine',
+      },
+    ],
+    impact: [],
+    highlights: [
+      {
+        title: 'Cross-platform shell quoting',
+        text: 'Caught a cross-platform shell-quoting bug: PHP’s escapeshellarg quotes differently on Windows. Replaced it with POSIX-only quoting, plus tests that run hostile input through a real shell.',
+      },
+      {
+        title: 'Write-only .env editor',
+        text: 'Values can be set but never read back.',
+      },
+      {
+        title: 'Secrets and web hardening',
+        text: 'Secrets encrypted at rest, a Content Security Policy with per-request nonces, and SSRF protection on notification webhooks.',
+      },
+    ],
+    learnings: [
+      'Design for failure first: the most important code decides what happens when a step fails.',
+      'Test against the real thing: real-server tests found the bugs that mattered.',
+      'Small, explicit steps beat clever scripts.',
+    ],
+    role: 'Solo developer: product, architecture, backend, frontend, DevOps',
     stack: [
       'Laravel 12',
+      'PHP 8.4',
       'Vue.js 3',
       'TypeScript',
       'Inertia',
+      'Tailwind CSS',
       'Laravel Reverb',
       'Redis',
+      'Horizon',
       'PostgreSQL',
-      'phpseclib',
       'Docker',
+      'FrankenPHP',
+      'Pest',
       'GitHub Actions',
     ],
     category: 'devops-tooling',
-    company: 'Personal project (open source)',
-    period: { start: '2026-11', end: null },
+    company: 'Personal project',
+    period: { start: '2026-11', end: '2026-12' },
+    /*
+     * PLACEHOLDER: screenshots to add in /public/projects/pushpilot/, then list them
+     * here (the first one becomes the cover on cards):
+     *   dashboard.jpg        Live dashboard
+     *   deployment-logs.jpg  Live deployment logs
+     *   project-page.jpg     Project page
+     *   rollback.jpg         Rollback
+     * Until then, the neutral generated cover is shown (no stock images).
+     */
     images: [],
+    liveUrl: 'https://pushpilot-oy8x.onrender.com/',
+    liveNote: 'Free hosting: the first load can take 30–60 seconds while it wakes up.',
     repoUrl: 'https://github.com/ghofrane-soulmi/pushpilot',
     featured: true,
   },

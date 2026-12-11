@@ -16,8 +16,12 @@ export interface Project {
   /** User-facing features, listed on the case study page. */
   features?: string[]
   impact: string[]
+  /** Headline numbers, shown as a stat grid on the case study page. */
+  stats?: ProjectStat[]
   /** Technical challenges and what was learned, shown as titled cards. */
   highlights?: ProjectHighlight[]
+  /** Short lessons, shown as a list on the case study page. */
+  learnings?: string[]
   role: string
   stack: string[]
   category: ProjectCategory
@@ -44,4 +48,10 @@ export interface ProjectLink {
 export interface ProjectHighlight {
   title: string
   text: string
+}
+
+export interface ProjectStat {
+  /** The number, short: "0 / 600", "< 5 s", "400+". */
+  value: string
+  label: string
 }
