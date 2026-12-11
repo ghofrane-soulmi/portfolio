@@ -6,5 +6,6 @@
       <slot />
     </div>
     <SiteFooter />
+    <CursorTrail />
   </div>
 </template>

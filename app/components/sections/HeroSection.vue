@@ -28,11 +28,11 @@ const socials = computed(() => {
 </script>
 
 <template>
-  <!-- Always-dark "night sky" hero, in both themes. -->
+  <!-- "Dusk" hero: night sky at the top, melting into the page colors at the bottom. -->
   <section
     v-if="profile"
     aria-labelledby="hero-title"
-    class="hero-night relative isolate overflow-hidden"
+    class="hero-night night-palette relative isolate overflow-hidden"
   >
     <!-- Decorative background: stars, soft glows, then the 3D canvas on top of them. -->
     <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
@@ -57,7 +57,7 @@ const socials = computed(() => {
     </div>
 
     <div
-      class="mx-auto grid min-h-[min(calc(100dvh-4rem),54rem)] max-w-6xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8"
+      class="mx-auto grid min-h-[min(calc(100dvh-4rem),54rem)] max-w-6xl items-center gap-12 px-4 pt-20 pb-40 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:px-8"
     >
       <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
         <p
@@ -150,11 +150,11 @@ const socials = computed(() => {
 
     <NuxtLink
       to="/#about"
-      class="absolute bottom-6 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted hover:text-accent"
+      class="absolute bottom-24 left-1/2 z-10 inline-flex -translate-x-1/2 flex-col items-center gap-1 text-xs text-muted hover:text-accent"
       :aria-label="$t('hero.scroll')"
     >
       <span
-        class="bounce-down inline-flex size-9 items-center justify-center rounded-full border border-border"
+        class="bounce-down inline-flex size-9 items-center justify-center rounded-full border border-border bg-surface text-text shadow-sm"
       >
         <AppIcon name="arrow-right" :size="16" class="rotate-90" />
       </span>
@@ -164,37 +164,25 @@ const socials = computed(() => {
 
 <style scoped>
 /*
- * Night-sky palette for the hero only: the dark theme's tokens, so every child
- * (badges, buttons, text) adapts automatically, whatever the site theme is.
+ * Dusk sky: deep night at the top, then plum and rose, ending in the page background
+ * (blush pink in the light theme, plum in the dark one) so the hero melts into the site.
+ * The colors (night palette) come from `.night-palette` in main.css.
  */
 .hero-night {
-  --c-bg: #140b1a;
-  --c-surface: #23162b;
-  --c-surface-2: #2d1d37;
-  --c-border: #46294f;
-  --c-text: #fbeaf3;
-  --c-muted: #c9aebf;
-  --c-accent: #f472b6;
-  --c-accent-strong: #f9a8d4;
-  --c-accent-soft: #3d1730;
-  --c-on-accent: #2a0a1c;
-  --c-accent-2: #c4b5fd;
-  --c-grad-end: #c4b5fd;
-  color-scheme: dark;
-  color: var(--c-text);
-  background: var(--c-bg);
+  background: linear-gradient(
+    to bottom,
+    #140b1a 0%,
+    #190d21 52%,
+    #2a1235 68%,
+    #4a1c4d 80%,
+    color-mix(in srgb, #ec4899 32%, var(--page-bg)) 91%,
+    var(--page-bg) 100%
+  );
 }
-/* Soft fade into the page background below the hero. */
-.hero-night::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 4rem;
-  background: linear-gradient(to bottom, transparent, var(--page-bg));
-  pointer-events: none;
-  z-index: -1;
+/* Stars fade out before the dusk band. */
+.hero-stars {
+  mask-image: linear-gradient(to bottom, black 55%, transparent 82%);
 }
-
 .glow {
   border-radius: 9999px;
 }
