@@ -157,13 +157,13 @@ const socials = computed(() => {
 .glow-pink {
   background: radial-gradient(closest-side, rgb(251 207 232 / 0.5), transparent);
 }
-:global(.dark) .glow-rose {
+.dark .glow-rose {
   background: radial-gradient(closest-side, rgb(244 114 182 / 0.14), transparent);
 }
-:global(.dark) .glow-lavender {
+.dark .glow-lavender {
   background: radial-gradient(closest-side, rgb(196 181 253 / 0.16), transparent);
 }
-:global(.dark) .glow-pink {
+.dark .glow-pink {
   background: radial-gradient(closest-side, rgb(244 114 182 / 0.08), transparent);
 }
 

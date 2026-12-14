@@ -45,8 +45,6 @@
   --c-accent-soft: #fce7f3;
   --c-on-accent: #ffffff;
   --c-accent-2: #a78bfa; /* lavender, decorative */
-  /* Page background, not overridden by local palettes (e.g. the always-dark hero). */
-  --page-bg: #fff7fa;
 }
 
 /* Dark: plum background, pink accent. */
@@ -62,7 +60,6 @@
   --c-accent-soft: #3d1730;
   --c-on-accent: #2a0a1c;
   --c-accent-2: #c4b5fd;
-  --page-bg: #1a1020;
 }
 
 @theme inline {
@@ -117,27 +114,6 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-/*
- * Night-sky palette, used by the hero and by the header while it sits over the hero.
- * Same tokens as the dark theme, so every child (badges, buttons, text) adapts.
- */
-.night-palette {
-  --c-bg: #140b1a;
-  --c-surface: #23162b;
-  --c-surface-2: #2d1d37;
-  --c-border: #46294f;
-  --c-text: #fbeaf3;
-  --c-muted: #c9aebf;
-  --c-accent: #f472b6;
-  --c-accent-strong: #f9a8d4;
-  --c-accent-soft: #3d1730;
-  --c-on-accent: #2a0a1c;
-  --c-accent-2: #c4b5fd;
-  --c-grad-end: #c4b5fd;
-  color-scheme: dark;
-  color: var(--c-text);
 }
 
 /* Rose -> violet gradient text for large headings (both ends keep >= 4.5:1 on bg). */
@@ -233,7 +209,7 @@
 }
 
 /*
- * Faint star dots behind each page section (PageSection), echoing the hero's night sky.
+ * Faint rose and lavender star dots behind each page section (PageSection).
  * They drift slowly as the section scrolls by (scroll-driven animation, no JavaScript).
  */
 .section-stars {
