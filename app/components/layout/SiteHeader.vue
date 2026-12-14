@@ -17,17 +17,8 @@ const socials = computed(() => {
   ].filter((s): s is { key: string; icon: IconName; href: string } => Boolean(s.href))
 })
 
-// On the home page, while the header sits over the night-sky hero, it uses the same night
-// colors so the two read as one block. Starts true on "/" so the server render matches.
-const overHero = ref(route.path === '/')
-
 function onScroll() {
   scrolled.value = window.scrollY > 8
-  const hero = route.path === '/' ? document.querySelector('[aria-labelledby="hero-title"]') : null
-  // Switch back once the hero's dusk band (its lighter bottom) reaches the header.
-  overHero.value = hero
-    ? hero.getBoundingClientRect().bottom > window.innerHeight * 0.25 + 64
-    : false
 }
 
 function onKeydown(event: KeyboardEvent) {
@@ -36,10 +27,7 @@ function onKeydown(event: KeyboardEvent) {
 
 watch(
   () => route.fullPath,
-  () => {
-    menuOpen.value = false
-    nextTick(onScroll)
-  },
+  () => (menuOpen.value = false),
 )
 
 onMounted(() => {
@@ -56,13 +44,11 @@ onBeforeUnmount(() => {
 <template>
   <header
     class="sticky top-0 z-50 transition-[background-color,border-color] duration-300"
-    :class="[
-      overHero ? 'night-palette' : '',
+    :class="
       scrolled || menuOpen
         ? 'border-b border-border bg-bg/85 backdrop-blur-md'
-        : 'border-b border-transparent',
-      overHero && !scrolled && !menuOpen ? 'bg-bg' : '',
-    ]"
+        : 'border-b border-transparent'
+    "
   >
     <div
       class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
